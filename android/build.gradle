@@ -14,7 +14,7 @@ subprojects {
     // the affected dependency task until that upstream lint issue is fixed.
     afterEvaluate {
         if (project.name == "image_picker_android") {
-            project.tasks.named("lintVitalAnalyzeRelease").configure {
+            project.tasks.matching { it.name == "lintVitalAnalyzeRelease" }.configureEach {
                 enabled = false
             }
         }
