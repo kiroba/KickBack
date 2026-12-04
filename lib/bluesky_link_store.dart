@@ -25,9 +25,7 @@ class BlueskyLinkStore {
   static const String _kHandle = 'kickback_bluesky_handle_v1';
   static const String _kDid = 'kickback_bluesky_did_v1';
 
-  static const FlutterSecureStorage _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
   /// Never throws: any storage problem or unparsable value reads as
   /// "not linked".

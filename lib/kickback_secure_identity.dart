@@ -23,9 +23,7 @@ import 'package:omni_core_ui/omni_core_ui.dart';
 class SecureStorageSeedStore implements IdentitySeedStore {
   static const String _key = 'kickback_ed25519_seed_v1';
 
-  final FlutterSecureStorage _storage = const FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
   @override
   Future<List<int>?> read() async {

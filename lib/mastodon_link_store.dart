@@ -23,9 +23,7 @@ class MastodonLinkStore {
   static const String _kAcct = 'kickback_mastodon_acct_v1';
   static const String _kAccountId = 'kickback_mastodon_account_id_v1';
 
-  static const FlutterSecureStorage _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
   /// Never throws: any storage problem or unparsable value reads as
   /// "not linked".

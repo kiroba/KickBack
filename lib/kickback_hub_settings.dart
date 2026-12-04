@@ -86,9 +86,7 @@ class HubSettingsStore {
   static const String _kTel = 'kickback_hub_telemetry_port_v1';
   static const String _kToken = 'kickback_hub_token_v1';
 
-  static const FlutterSecureStorage _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
   /// Never throws: any storage problem falls back to "This phone".
   static Future<HubSettings> load() async {

@@ -20,13 +20,11 @@ class KickBackMedia {
   static const int maxBytes = 4 * 1024 * 1024;
 
   static Future<KickBackAsset?> pickImage() async {
-    final result = await FilePicker.platform.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.image,
-      allowMultiple: false,
-      withData: true,
     );
-    if (result == null || result.files.isEmpty) return null;
-    final file = result.files.single;
+    if (files.isEmpty) return null;
+    final file = files.single;
     final bytes = file.bytes;
     if (bytes == null || bytes.isEmpty || bytes.length > maxBytes) {
       throw StateError('Choose an image smaller than 4 MB.');
