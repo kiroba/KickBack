@@ -2,8 +2,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'kickback_hub_settings.dart';
@@ -20,16 +20,13 @@ class KickBackMedia {
   static const int maxBytes = 4 * 1024 * 1024;
 
   static Future<KickBackAsset?> pickImage() async {
-    final files = await FilePicker.pickFiles(
-      type: FileType.image,
-    );
-    if (files.isEmpty) return null;
-    final file = files.single;
-    final bytes = file.bytes;
-    if (bytes == null || bytes.isEmpty || bytes.length > maxBytes) {
+    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (file == null) return null;
+    final bytes = await file.readAsBytes();
+    if (bytes.isEmpty || bytes.length > maxBytes) {
       throw StateError('Choose an image smaller than 4 MB.');
     }
-    final mime = _mimeFor(file.extension);
+    final mime = _mimeFor(file.name);
     return KickBackAsset(
       sha256: sha256.convert(bytes).toString(),
       mimeType: mime,
