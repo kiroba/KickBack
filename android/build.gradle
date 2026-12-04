@@ -8,6 +8,17 @@ allprojects {
 rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
+
+    // AGP 9.3.1's release lint crashes inside image_picker_android's
+    // ExifDataCopier.java. Keep the app's lint checks enabled, but skip only
+    // the affected dependency task until that upstream lint issue is fixed.
+    afterEvaluate {
+        if (project.name == "image_picker_android") {
+            project.tasks.named("lintVitalAnalyzeRelease").configure {
+                enabled = false
+            }
+        }
+    }
 }
 
 tasks.register("clean", Delete) {
