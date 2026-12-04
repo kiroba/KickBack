@@ -21,4 +21,4 @@ Shared code comes from [Omni-Core-UI](https://github.com/kiroba/Omni-Core-UI), p
 
 CI here makes test builds (debug key). Signed releases still come from the monorepo's `release.yml` until release orchestration moves.
 
-`design/` holds NotebookLM design screens (UI only, not wired yet). `tool/build_multi_app_suite.py` is the old generator, kept for reference.
+`design/` holds NotebookLM design screens (UI only, not wired yet).
