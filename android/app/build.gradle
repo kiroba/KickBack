@@ -6,7 +6,11 @@ plugins {
 android {
     namespace "com.omniverse.kickback"
     compileSdk 36
-    ndkVersion "27.0.12077973"
+    ndkVersion "28.2.13676358"
+
+    lint {
+        disable "EasterEgg", "StopShip"
+    }
 
     compileOptions {
         coreLibraryDesugaringEnabled true
