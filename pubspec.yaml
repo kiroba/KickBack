@@ -11,11 +11,12 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.6
   http: ^1.2.0
+  material_ui: ^1.11.1
   ota_update: ^7.1.0
   omni_core_ui:
     git:
       url: https://github.com/kiroba/Omni-Core-UI.git
-      ref: 7adfdcc089d9a0f1408e657d8158586080a62127 # v0.1.4: omni_node_wiring (K3)
+      ref: ef0fa83eb1658294cd04d5a85bcc394c04c9b206 # v0.2.0: material_ui migration (PR #6 merge)
   cryptography: ^2.7.0
   crypto: ^3.0.3
   sqflite: ^2.3.0
