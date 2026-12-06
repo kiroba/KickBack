@@ -4,7 +4,7 @@
 // AppBar action list squeezes the title to nothing. Keep as many icons as
 // fit and move the rest, unchanged, into a "More" menu. Each moved icon keeps
 // its own onPressed and uses its tooltip as the menu label.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<Widget> fitAppBarActions(
   BuildContext context,
