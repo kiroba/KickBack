@@ -83,6 +83,9 @@ class KickBackApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'The KickBack',
+      // Lets AppLock show the desktop app-PIN dialog when Windows Hello
+      // fails at signing time (its call sites have no UI context).
+      navigatorKey: AppLock.navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
         primaryColor: const Color(0xFF6200EE),
@@ -1440,8 +1443,16 @@ class _KickBackMainScreenState extends State<KickBackMainScreen> {
                   ? 'Windows-protected storage (flutter_secure_storage)'
                   : 'Android Keystore-encrypted storage (flutter_secure_storage)'),
               row('App lock', AppLock.unprotected
-                  ? 'No screen lock on this $kickbackDeviceNoun: app can\'t be locked'
-                  : (kickbackIsDesktop ? 'Windows Hello (face / fingerprint / PIN)' : 'Fingerprint / face / device PIN'),
+                  ? (kickbackIsDesktop
+                      ? 'No Windows Hello or app PIN on this PC: app can\'t be locked'
+                      : 'No screen lock on this $kickbackDeviceNoun: app can\'t be locked')
+                  : (kickbackIsDesktop
+                      ? (AppLock.helloSupported && AppLock.pinSet
+                          ? 'Windows Hello + app PIN'
+                          : AppLock.pinSet
+                              ? 'App PIN (Windows Hello not set up)'
+                              : 'Windows Hello (face / fingerprint / PIN), no app PIN set')
+                      : 'Fingerprint / face / device PIN'),
                   color: AppLock.unprotected ? _amber : _teal),
               row('Hub setting', _hubSettings.label),
               row(_hub.isRemote ? 'Remote hub' : 'Local daemon', daemon, color: s?.online == true ? _teal : _amber),
