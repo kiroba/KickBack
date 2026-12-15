@@ -16,7 +16,7 @@ dependencies:
   omni_core_ui:
     git:
       url: https://github.com/kiroba/Omni-Core-UI.git
-      ref: ef0fa83eb1658294cd04d5a85bcc394c04c9b206 # v0.2.0: material_ui migration (PR #6 merge)
+      ref: v0.3.0 # omni_core / omni_core_flutter split; omni_core_ui is the shim
   cryptography: ^2.7.0
   crypto: ^3.0.3
   sqflite: ^2.3.0

@@ -71,6 +71,9 @@ Future<void> main() async {
   await initKickBackPlatform();
   // Must be set before the identity is first loaded.
   StargateIdentity.seedStore = SecureStorageSeedStore();
+  // Omni-Core-UI v0.3.0: storage is no longer implicit — point omni_core at
+  // the same SQLite identity/event log the old package used.
+  useSqliteCoreStorage();
   // Updates: ask the Omni Node on this device first, with its token from Settings > Hub.
   OmniOta.localTokenProvider = HubSettingsStore.localNodeToken;
   runApp(const KickBackApp());
